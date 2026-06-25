@@ -1,0 +1,641 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ทริปหิมะฮอกไกโด — มีนาคม 2027</title>
+<link href="https://fonts.googleapis.com/css2?family=Sarabun:wght@300;400;600;700;800&family=Noto+Serif+JP:wght@400;700&display=swap" rel="stylesheet">
+<style>
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+:root {
+  --snow:    #F0F5FA;
+  --ice:     #D6E8F5;
+  --frost:   #A8CCE8;
+  --glacier: #5B9EC9;
+  --deep:    #1C3A52;
+  --night:   #0E1E2C;
+  --text:    #1C3A52;
+  --muted:   #6A90A8;
+  --white:   #FFFFFF;
+  --accent:  #E8F4FF;
+}
+
+body {
+  background: #E8EFF5;
+  font-family: 'Sarabun', sans-serif;
+  color: var(--text);
+  padding: 16px 12px;
+}
+@media (min-width: 600px) { body { padding: 40px 20px; } }
+
+.page {
+  max-width: 900px;
+  margin: 0 auto;
+  background: var(--white);
+  border-radius: 16px;
+  overflow: hidden;
+  box-shadow: 0 4px 32px rgba(14,30,44,0.1);
+}
+
+/* ── HEADER ── */
+.header {
+  background: var(--night);
+  padding: 28px 20px 24px;
+  position: relative;
+  overflow: hidden;
+}
+@media (min-width: 600px) { .header { padding: 44px 52px 36px; } }
+
+.header::before {
+  content: '';
+  position: absolute;
+  top: -60px; right: -60px;
+  width: 260px; height: 260px;
+  background: radial-gradient(circle, rgba(91,158,201,0.15) 0%, transparent 70%);
+  pointer-events: none;
+}
+
+.header-top {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+@media (min-width: 600px) {
+  .header-top { flex-direction: row; justify-content: space-between; align-items: flex-start; gap: 0; }
+}
+
+.eyebrow {
+  font-size: 11px; font-weight: 700; letter-spacing: 0.08em;
+  color: var(--frost); margin-bottom: 8px;
+  display: flex; align-items: center; gap: 8px;
+}
+.eyebrow::before { content:''; display:inline-block; width:20px; height:1px; background:var(--glacier); }
+
+.header h1 {
+  font-size: 42px; font-weight: 800; line-height: 1; color: var(--white);
+}
+@media (min-width: 600px) { .header h1 { font-size: 52px; } }
+.header h1 span { color: var(--glacier); }
+
+.header-sub { font-size: 14px; font-weight: 400; color: rgba(168,204,232,0.6); margin-top: 6px; }
+.header-jp { font-family: 'Noto Serif JP', serif; font-size: 11px; color: rgba(168,204,232,0.3); letter-spacing: 0.25em; margin-top: 4px; }
+
+.header-right { text-align: left; }
+@media (min-width: 600px) { .header-right { text-align: right; padding-top: 4px; } }
+
+.big-stat { font-size: 11px; font-weight: 700; color: var(--muted); margin-bottom: 8px; }
+
+.stat-chips { display: flex; flex-direction: row; flex-wrap: wrap; gap: 6px; align-items: flex-start; }
+@media (min-width: 600px) { .stat-chips { flex-direction: column; align-items: flex-end; } }
+
+.chip {
+  display: inline-flex; align-items: center; gap: 5px;
+  background: rgba(91,158,201,0.12); border: 1px solid rgba(91,158,201,0.2);
+  border-radius: 20px; padding: 4px 11px; font-size: 11px; font-weight: 600; color: var(--frost);
+}
+.chip-icon { font-size: 12px; }
+
+.route-strip {
+  margin-top: 22px; display: flex; align-items: center;
+  flex-wrap: nowrap; overflow-x: auto; padding-bottom: 4px;
+  -webkit-overflow-scrolling: touch; scrollbar-width: none;
+}
+.route-strip::-webkit-scrollbar { display: none; }
+
+.route-node { display: flex; align-items: center; flex-shrink: 0; }
+.node-dot { width: 6px; height: 6px; border-radius: 50%; background: var(--glacier); flex-shrink: 0; }
+.node-label { font-size: 10px; font-weight: 600; color: rgba(168,204,232,0.7); margin-left: 4px; white-space: nowrap; }
+.node-line { height: 1px; width: 16px; background: rgba(91,158,201,0.25); margin: 0 2px; flex-shrink: 0; }
+.node-line.long { width: 24px; }
+
+/* ── SUMMARY BAR ── */
+.summary-bar {
+  background: var(--deep); padding: 14px 12px;
+  display: flex; align-items: stretch; overflow-x: auto;
+}
+@media (min-width: 600px) { .summary-bar { padding: 18px 52px; } }
+
+.sum-item { flex: 1; text-align: center; position: relative; min-width: 64px; padding: 0 4px; }
+.sum-item + .sum-item::before {
+  content:''; position: absolute; left: 0; top: 6px; bottom: 6px;
+  width: 1px; background: rgba(168,204,232,0.15);
+}
+.sum-num { font-size: 22px; font-weight: 800; color: var(--white); line-height: 1; }
+@media (min-width: 600px) { .sum-num { font-size: 28px; } }
+.sum-unit { font-size: 10px; font-weight: 400; color: var(--glacier); margin-left: 1px; }
+.sum-label { font-size: 10px; font-weight: 600; color: var(--muted); margin-top: 2px; line-height: 1.3; }
+
+/* ── TIMELINE ── */
+.timeline-section { padding: 24px 16px; background: var(--white); }
+@media (min-width: 600px) { .timeline-section { padding: 40px 52px; } }
+
+.section-title {
+  font-size: 13px; font-weight: 700; color: var(--muted);
+  margin-bottom: 16px; display: flex; align-items: center; gap: 10px;
+}
+.section-title::after { content:''; flex:1; height:1px; background: var(--ice); }
+
+.days-grid { display: grid; grid-template-columns: 1fr; gap: 14px; }
+@media (min-width: 640px) { .days-grid { grid-template-columns: 1fr 1fr; } }
+
+/* Day card */
+.day-card { border: 1.5px solid var(--ice); border-radius: 14px; overflow: hidden; }
+
+/* Landmark photo gallery at top of card — swipeable on mobile via scroll-snap */
+.day-gallery { position: relative; }
+
+.day-gallery-track {
+  display: flex; overflow-x: auto; scroll-snap-type: x mandatory;
+  -webkit-overflow-scrolling: touch; scrollbar-width: none;
+}
+.day-gallery-track::-webkit-scrollbar { display: none; }
+
+.day-img {
+  flex: 0 0 100%; width: 100%; height: 140px; object-fit: cover; display: block;
+  scroll-snap-align: start; background: var(--ice);
+}
+@media (min-width: 640px) { .day-img { height: 130px; } }
+
+.day-gallery-dots {
+  position: absolute; left: 0; right: 0; bottom: 8px;
+  display: flex; justify-content: center; gap: 5px; pointer-events: none;
+}
+.day-gallery-dots .dot {
+  width: 5px; height: 5px; border-radius: 50%;
+  background: rgba(255,255,255,0.55); transition: background 0.2s, transform 0.2s;
+}
+.day-gallery-dots .dot.active { background: var(--white); transform: scale(1.3); }
+
+.day-header { display: flex; align-items: stretch; background: var(--snow); }
+
+.day-num-block {
+  background: var(--deep); color: var(--white);
+  padding: 10px 14px; display: flex; flex-direction: column;
+  align-items: center; justify-content: center; min-width: 50px; flex-shrink: 0;
+}
+.day-card.ski .day-num-block { background: #1a4a6e; }
+.day-card.ski .day-header { background: #EBF5FF; }
+
+.day-num { font-size: 20px; font-weight: 800; line-height: 1; }
+.day-word { font-size: 9px; font-weight: 700; color: var(--glacier); margin-top: 2px; }
+
+.day-meta { padding: 10px 12px; display: flex; flex-direction: column; justify-content: center; gap: 2px; min-width: 0; }
+.day-date { font-size: 11px; font-weight: 600; color: var(--muted); }
+.day-title { font-size: 13px; font-weight: 700; color: var(--deep); line-height: 1.3; }
+
+.day-body { padding: 10px 14px 14px; }
+
+.day-stops { display: flex; flex-wrap: wrap; gap: 5px; margin-bottom: 10px; }
+.stop-badge { font-size: 10px; font-weight: 600; background: var(--accent); color: var(--glacier); border-radius: 20px; padding: 3px 8px; border: 1px solid var(--ice); }
+.stop-badge.highlight { background: var(--glacier); color: var(--white); border-color: var(--glacier); }
+
+.day-events { list-style: none; display: flex; flex-direction: column; gap: 7px; }
+.day-events li { display: flex; align-items: flex-start; gap: 7px; font-size: 12.5px; color: var(--text); line-height: 1.45; }
+.event-time { font-size: 10px; font-weight: 700; color: var(--glacier); min-width: 32px; padding-top: 2px; flex-shrink: 0; }
+.event-dot { width: 5px; height: 5px; border-radius: 50%; background: var(--ice); flex-shrink: 0; margin-top: 6px; }
+.event-dot.key { background: var(--glacier); }
+
+/* ── HIGHLIGHTS ── */
+.highlights-section { padding: 0 16px 28px; }
+@media (min-width: 600px) { .highlights-section { padding: 0 52px 40px; } }
+
+.highlights-grid { display: grid; grid-template-columns: 1fr; gap: 12px; }
+@media (min-width: 480px) { .highlights-grid { grid-template-columns: 1fr 1fr; } }
+@media (min-width: 720px) { .highlights-grid { grid-template-columns: repeat(3, 1fr); } }
+
+.hl-card {
+  background: var(--snow); border-radius: 12px;
+  overflow: hidden; border: 1.5px solid var(--ice);
+  display: flex; flex-direction: column;
+}
+
+.hl-img {
+  width: 100%; height: 120px; object-fit: cover; display: block;
+  background: var(--ice);
+}
+
+.hl-body { padding: 14px; display: flex; flex-direction: column; gap: 4px; flex: 1; }
+.hl-icon { font-size: 18px; line-height: 1; }
+.hl-name { font-size: 13px; font-weight: 700; color: var(--deep); line-height: 1.3; }
+.hl-desc { font-size: 11.5px; color: var(--muted); line-height: 1.6; }
+
+/* ── FOOTER ── */
+.footer {
+  background: var(--night); padding: 18px 20px;
+  display: flex; justify-content: space-between; align-items: center;
+  flex-wrap: wrap; gap: 8px;
+}
+@media (min-width: 600px) { .footer { padding: 22px 52px; } }
+.footer-left { font-family: 'Noto Serif JP', serif; font-size: 11px; color: rgba(168,204,232,0.35); letter-spacing: 0.2em; }
+.footer-center { font-size: 12px; font-weight: 600; color: var(--muted); }
+.footer-snowflakes { display: flex; gap: 6px; font-size: 13px; color: rgba(91,158,201,0.3); }
+
+/* img error fallback */
+img { background: var(--ice); }
+</style>
+</head>
+<body>
+<div class="page">
+
+  <!-- HEADER -->
+  <div class="header">
+    <div class="header-top">
+      <div class="header-left">
+        <div class="eyebrow">ทริปขับรถเที่ยวด้วยตัวเอง · หิมะและสกี</div>
+        <h1>ฮอก<span>ไก</span>โด</h1>
+        <div class="header-sub">ดินแดนหิมะขาว มีนาคม 2027</div>
+        <div class="header-jp">北海道の雪旅 · March 2027</div>
+      </div>
+      <div class="header-right">
+        <div class="big-stat">ภาพรวมการเดินทาง</div>
+        <div class="stat-chips">
+          <div class="chip"><span class="chip-icon">🗓</span> 3–10 มีนาคม 2027</div>
+          <div class="chip"><span class="chip-icon">🚗</span> ขับรถเอง · รถเช่า</div>
+          <div class="chip"><span class="chip-icon">🏨</span> 3 โรงแรม · 1 รีสอร์ท</div>
+          <div class="chip"><span class="chip-icon">⛷️</span> เล่นสกี 2 วัน ที่รูซุตสึ</div>
+        </div>
+      </div>
+    </div>
+    <div class="route-strip">
+      <div class="route-node"><div class="node-dot"></div><span class="node-label">สนามบินชิโตเสะ</span></div>
+      <div class="node-line"></div>
+      <div class="route-node"><div class="node-dot"></div><span class="node-label">ชิราโออิ</span></div>
+      <div class="node-line"></div>
+      <div class="route-node"><div class="node-dot"></div><span class="node-label">โนโบริเบตสึ</span></div>
+      <div class="node-line long"></div>
+      <div class="route-node"><div class="node-dot"></div><span class="node-label">โอตารุ</span></div>
+      <div class="node-line"></div>
+      <div class="route-node"><div class="node-dot"></div><span class="node-label">โยอิจิ</span></div>
+      <div class="node-line long"></div>
+      <div class="route-node"><div class="node-dot"></div><span class="node-label">ซัปโปโร</span></div>
+      <div class="node-line long"></div>
+      <div class="route-node"><div class="node-dot"></div><span class="node-label">ทะเลสาบโทยะ</span></div>
+      <div class="node-line"></div>
+      <div class="route-node"><div class="node-dot"></div><span class="node-label">รูซุตสึ</span></div>
+      <div class="node-line long"></div>
+      <div class="route-node"><div class="node-dot" style="background:rgba(255,255,255,0.3)"></div><span class="node-label" style="color:rgba(168,204,232,0.35)">บินกลับ</span></div>
+    </div>
+  </div>
+
+  <!-- SUMMARY BAR -->
+  <div class="summary-bar">
+    <div class="sum-item"><div class="sum-num">8<span class="sum-unit">วัน</span></div><div class="sum-label">ทั้งหมด</div></div>
+    <div class="sum-item"><div class="sum-num">7</div><div class="sum-label">จุดหมาย</div></div>
+    <div class="sum-item"><div class="sum-num">2</div><div class="sum-label">วันสกี</div></div>
+    <div class="sum-item"><div class="sum-num">3</div><div class="sum-label">คืนออนเซ็น</div></div>
+    <div class="sum-item"><div class="sum-num">1</div><div class="sum-label">โรงกลั่น</div></div>
+  </div>
+
+  <!-- TIMELINE -->
+  <div class="timeline-section">
+    <div class="section-title">ตารางการเดินทางรายวัน</div>
+    <div class="days-grid">
+
+      <!-- DAY 1 -->
+      <div class="day-card">
+        <div class="day-gallery">
+          <div class="day-gallery-track">
+            <img class="day-img" src="https://www.yonder.fr/sites/default/files/destinations/1%20Exterior%20-%20Hoshino%20Resorts%20KAI%20Poroto.jpg" alt="KAI Poroto" onerror="this.src='https://media.discoverhokkaidojapan.com/public/uploads/2021/01/KAI-POROTO-EXTERIOR.jpg'">
+            <img class="day-img" src="https://shiraoi.net/en/wp-content/uploads/sites/3/2022/01/b7295afd7c0032d3d392982f09f74cf2-1024x768.jpg" alt="Lake Utonai" onerror="this.style.visibility='hidden'">
+            <img class="day-img" src="https://map.uu-hokkaido.jp/images/2018/03/utonai1.jpg" alt="KAI Poroto onsen interior" onerror="this.style.visibility='hidden'">
+          </div>
+          <div class="day-gallery-dots"><span class="dot active"></span><span class="dot"></span><span class="dot"></span></div>
+        </div>
+        <div class="day-header">
+          <div class="day-num-block"><div class="day-num">1</div><div class="day-word">วัน</div></div>
+          <div class="day-meta">
+            <div class="day-date">3 มี.ค. · อังคาร</div>
+            <div class="day-title">เดินทางถึง → KAI Poroto</div>
+          </div>
+        </div>
+        <div class="day-body">
+          <div class="day-stops">
+            <span class="stop-badge highlight">สนามบินชิโตเสะ</span>
+            <span class="stop-badge">ทะเลสาบอุโตไน</span>
+            <span class="stop-badge highlight">KAI Poroto</span>
+          </div>
+          <ul class="day-events">
+            <li><span class="event-time">12:00</span><div class="event-dot key"></div>ลงเครื่อง · รับรถเช่า + ซิมการ์ด</li>
+            <li><span class="event-time">13:30</span><div class="event-dot"></div>ทานข้าวกลางวันใกล้สนามบิน</li>
+            <li><span class="event-time">15:30</span><div class="event-dot"></div>แวะทะเลสาบอุโตไน (ทางเลือก)</li>
+            <li><span class="event-time">16:30</span><div class="event-dot key"></div>เช็คอิน Hoshino KAI Poroto</li>
+            <li><span class="event-time">19:00</span><div class="event-dot"></div>อาหารเย็น + ออนเซ็นริมทะเลสาบ</li>
+          </ul>
+        </div>
+      </div>
+
+      <!-- DAY 2 -->
+      <div class="day-card">
+        <div class="day-gallery">
+          <div class="day-gallery-track">
+            <img class="day-img" src="https://www.visit-hokkaido.jp/lsc/upfile/spot/0001/0157/10157_3_l.jpg" alt="Noboribetsu Hell Valley" onerror="this.style.visibility='hidden'">
+            <img class="day-img" src="https://ainu-upopoy.go.jp/en/wp-content/uploads/sites/2/2026/03/facility_museum-ph01.jpg" alt="Upopoy National Ainu Museum" onerror="this.style.visibility='hidden'">
+            <img class="day-img" src="https://noboribetsu-spa.jp/en/wp-content/uploads/sites/2/2021/01/spot0068-1.jpg" alt="Oyunuma natural foot bath" onerror="this.style.visibility='hidden'">
+          </div>
+          <div class="day-gallery-dots"><span class="dot active"></span><span class="dot"></span><span class="dot"></span></div>
+        </div>
+        <div class="day-header">
+          <div class="day-num-block"><div class="day-num">2</div><div class="day-word">วัน</div></div>
+          <div class="day-meta">
+            <div class="day-date">4 มี.ค. · พุธ</div>
+            <div class="day-title">ชิราโออิ + หุบเขานรก</div>
+          </div>
+        </div>
+        <div class="day-body">
+          <div class="day-stops">
+            <span class="stop-badge highlight">พิพิธภัณฑ์อุโปโปย</span>
+            <span class="stop-badge highlight">จิโกกุดานิ</span>
+            <span class="stop-badge">โอยุนุมะ</span>
+          </div>
+          <ul class="day-events">
+            <li><span class="event-time">09:30</span><div class="event-dot key"></div>พิพิธภัณฑ์แห่งชาติอาอิหนุ อุโปโปย</li>
+            <li><span class="event-time">12:30</span><div class="event-dot"></div>ทานข้าวกลางวันที่ชิราโออิ</li>
+            <li><span class="event-time">15:00</span><div class="event-dot key"></div>เดินชมหุบเขานรก โนโบริเบตสึ</li>
+            <li><span class="event-time">16:30</span><div class="event-dot"></div>แช่เท้าบ่อน้ำร้อนธรรมชาติโอยุนุมะ</li>
+            <li><span class="event-time">17:30</span><div class="event-dot"></div>กลับ KAI Poroto + ออนเซ็น</li>
+          </ul>
+        </div>
+      </div>
+
+      <!-- DAY 3 -->
+      <div class="day-card">
+        <div class="day-gallery">
+          <div class="day-gallery-track">
+            <img class="day-img" src="https://www.authent.co.jp/wp/wp-content/uploads/2024/09/ad3a016cc76af50eaa19877d09efdedf.webp" alt="Otaru Canal winter" onerror="this.src='https://upload.wikimedia.org/wikipedia/commons/thumb/3/3d/Otaru_canal_winter.jpg/1280px-Otaru_canal_winter.jpg'">
+            <img class="day-img" src="https://scontent.fbkk7-3.fna.fbcdn.net/v/t39.30808-6/586638370_1285378363605702_5705565825173865102_n.jpg?stp=dst-jpg_tt6&cstp=mx2048x1365&ctp=s2048x1365&_nc_cat=107&ccb=1-7&_nc_sid=127cfc&_nc_ohc=KzuoY5y1IxkQ7kNvwH_fYcp&_nc_oc=Adq3cdLxmXovxMoTQVm98zSY47Ns6HDITvR5rkkOfGBkQbiIjU2lgwkgHhzZpJeRg1w&_nc_zt=23&_nc_ht=scontent.fbkk7-3.fna&_nc_gid=bRBhTMTkXYCNE7JSDAFDhw&_nc_ss=7b2a8&oh=00_Af93gPIznQJj2-Wng7RNUMPxfS3XPoGpQQmT-n6xKTBtKA&oe=6A4319EF" alt="Sakaimachi Street, Otaru" onerror="this.style.visibility='hidden'">
+            <img class="day-img" src="https://www.visit-hokkaido.jp/lsc/upfile/spot/0001/0110/10110_10_l.jpg" alt="Otaru Music Box Museum" onerror="this.style.visibility='hidden'">
+          </div>
+          <div class="day-gallery-dots"><span class="dot active"></span><span class="dot"></span><span class="dot"></span></div>
+        </div>
+        <div class="day-header">
+          <div class="day-num-block"><div class="day-num">3</div><div class="day-word">วัน</div></div>
+          <div class="day-meta">
+            <div class="day-date">5 มี.ค. · พฤหัส</div>
+            <div class="day-title">KAI Poroto → โอตารุ</div>
+          </div>
+        </div>
+        <div class="day-body">
+          <div class="day-stops">
+            <span class="stop-badge highlight">คลองโอตารุ</span>
+            <span class="stop-badge">ถนนไซคาอิมาจิ</span>
+          </div>
+          <ul class="day-events">
+            <li><span class="event-time">08:00</span><div class="event-dot"></div>อาหารเช้า + เช็คเอาท์</li>
+            <li><span class="event-time">12:00</span><div class="event-dot key"></div>ถึงโอตารุ · ข้าวกลางวันริมท่าเรือ</li>
+            <li><span class="event-time">13:30</span><div class="event-dot key"></div>เดินชมคลองโอตารุ ⚠️ ระวังน้ำแข็ง</li>
+            <li><span class="event-time">15:30</span><div class="event-dot"></div>ช้อปปิ้งแก้วและงานฝีมือ</li>
+            <li><span class="event-time">18:00</span><div class="event-dot"></div>เช็คอินโรงแรม · อาหารเย็น</li>
+          </ul>
+        </div>
+      </div>
+
+      <!-- DAY 4 -->
+      <div class="day-card">
+        <div class="day-gallery">
+          <div class="day-gallery-track">
+            <img class="day-img" src="https://cdn.gaijinpot.com/app/uploads/sites/6/2018/08/gallery_yoichi_b2_1_l.jpg" alt="Nikka Yoichi Distillery" onerror="this.src='https://upload.wikimedia.org/wikipedia/commons/thumb/e/e8/Nikka_Whisky_Yoichi_Distillery.jpg/1280px-Nikka_Whisky_Yoichi_Distillery.jpg'">
+            <img class="day-img" src="https://web-japan.org/kidsweb/explore/calendar/assets/img/february/snow03.jpg" alt="Odori Park, Sapporo" onerror="this.style.visibility='hidden'">
+            <img class="day-img" src="https://preview.redd.it/susukino-sapporo-do-go-during-the-snow-festival-and-grab-a-v0-f6f3mpx2mk361.jpg?width=1080&crop=smart&auto=webp&s=a06f8a8428871ac2602cb65391464af7dbf453ad" alt="Susukino district, Sapporo" onerror="this.style.visibility='hidden'">
+          </div>
+          <div class="day-gallery-dots"><span class="dot active"></span><span class="dot"></span><span class="dot"></span></div>
+        </div>
+        <div class="day-header">
+          <div class="day-num-block"><div class="day-num">4</div><div class="day-word">วัน</div></div>
+          <div class="day-meta">
+            <div class="day-date">6 มี.ค. · ศุกร์</div>
+            <div class="day-title">โอตารุ → โยอิจิ → ซัปโปโร</div>
+          </div>
+        </div>
+        <div class="day-body">
+          <div class="day-stops">
+            <span class="stop-badge highlight">โรงกลั่น Nikka</span>
+            <span class="stop-badge highlight">ซัปโปโร</span>
+            <span class="stop-badge">สวนโอโดริ</span>
+          </div>
+          <ul class="day-events">
+            <li><span class="event-time">10:30</span><div class="event-dot key"></div>โรงกลั่น Nikka Yoichi · ทัวร์ฟรี + ชิม</li>
+            <li><span class="event-time">13:00</span><div class="event-dot"></div>ทานข้าวกลางวันที่โยอิจิ</li>
+            <li><span class="event-time">16:00</span><div class="event-dot key"></div>เช็คอินที่ซัปโปโร</li>
+            <li><span class="event-time">18:00</span><div class="event-dot"></div>เดินชมสวนโอโดริยามค่ำ</li>
+            <li><span class="event-time">19:30</span><div class="event-dot"></div>อาหารเย็นย่านซุสซึกิโน</li>
+          </ul>
+        </div>
+      </div>
+
+      <!-- DAY 5 -->
+      <div class="day-card">
+        <div class="day-gallery">
+          <div class="day-gallery-track">
+            <img class="day-img" src="https://mizuno-shashinkan.com/en/wp-content/uploads/2023/03/OS0443_0174_S-2048x1365.jpg" alt="Lake Toya Hokkaido" onerror="this.src='https://upload.wikimedia.org/wikipedia/commons/thumb/b/b8/Lake_Toya_panorama.jpg/1280px-Lake_Toya_panorama.jpg'">
+            <img class="day-img" src="https://www.sapporo.travel/cms/wp-content/uploads/2020/10/hyoto_main01-1200x600-1.jpg" alt="Lake Shikotsu" onerror="this.style.visibility='hidden'">
+            <img class="day-img" src="https://www.dplusguide.com/wp-content/uploads/2018/05/Uzu_P3.jpg" alt="Usuzan Ropeway" onerror="this.style.visibility='hidden'">
+          </div>
+          <div class="day-gallery-dots"><span class="dot active"></span><span class="dot"></span><span class="dot"></span></div>
+        </div>
+        <div class="day-header">
+          <div class="day-num-block"><div class="day-num">5</div><div class="day-word">วัน</div></div>
+          <div class="day-meta">
+            <div class="day-date">7 มี.ค. · เสาร์</div>
+            <div class="day-title">ซัปโปโร → ทะเลสาบ → รูซุตสึ</div>
+          </div>
+        </div>
+        <div class="day-body">
+          <div class="day-stops">
+            <span class="stop-badge">ทะเลสาบชิโกทสึ</span>
+            <span class="stop-badge highlight">ทะเลสาบโทยะ</span>
+            <span class="stop-badge">กระเช้าอุซุซัง</span>
+            <span class="stop-badge highlight">รูซุตสึ</span>
+          </div>
+          <ul class="day-events">
+            <li><span class="event-time">10:30</span><div class="event-dot key"></div>ทะเลสาบชิโกทสึ · วิวปล่องภูเขาไฟ</li>
+            <li><span class="event-time">12:30</span><div class="event-dot"></div>ทานข้าวกลางวันริมทะเลสาบโทยะ</li>
+            <li><span class="event-time">14:00</span><div class="event-dot"></div>กระเช้าอุซุซัง ชมวิวพาโนรามา</li>
+            <li><span class="event-time">16:30</span><div class="event-dot key"></div>ถึงรูซุตสึ รีสอร์ท</li>
+          </ul>
+        </div>
+      </div>
+
+      <!-- DAY 6 -->
+      <div class="day-card ski">
+        <div class="day-gallery">
+          <div class="day-gallery-track">
+            <img class="day-img" src="https://cdn.skimag.com/wp-content/uploads/2018/11/ski1118-japan-rusutsu-isola.jpg?auto=webp&width=3840&quality=75&fit=cover" alt="Rusutsu ski powder" onerror="this.src='https://powdersnow-hokkaido.com/wp-content/uploads/2023/01/rusutsu_powder.jpg'">
+            <img class="day-img" src="https://assets.japantravel.com/photo/poi-695-220610/1440x960!/hokkaido-mount-yotei-220610.webp" alt="Niseko, with Mt. Yotei" onerror="this.style.visibility='hidden'">
+          </div>
+          <div class="day-gallery-dots"><span class="dot active"></span><span class="dot"></span></div>
+        </div>
+        <div class="day-header">
+          <div class="day-num-block"><div class="day-num">6</div><div class="day-word">วัน</div></div>
+          <div class="day-meta">
+            <div class="day-date">8 มี.ค. · อาทิตย์</div>
+            <div class="day-title">⛷️ เล่นสกีวันแรก · หรือขับเที่ยว</div>
+          </div>
+        </div>
+        <div class="day-body">
+          <div class="day-stops">
+            <span class="stop-badge highlight">สกีรูซุตสึ</span>
+            <span class="stop-badge">นิเซโกะ (ทางเลือก)</span>
+            <span class="stop-badge">มักคาริ (ทางเลือก)</span>
+          </div>
+          <ul class="day-events">
+            <li><span class="event-time">09:00</span><div class="event-dot key"></div>เริ่มเล่นสกี · ลานหิมะรูซุตสึ</li>
+            <li><span class="event-time">12:00</span><div class="event-dot"></div>พักทานข้าวกลางวันบนเขา</li>
+            <li><span class="event-time">16:00</span><div class="event-dot key"></div>หลังสกี · พักผ่อนที่รีสอร์ท</li>
+            <li><span class="event-time">—</span><div class="event-dot"></div>ไม่เล่นสกี: ขับรถวนนิเซโกะ → มักคาริ</li>
+          </ul>
+        </div>
+      </div>
+
+      <!-- DAY 7 -->
+      <div class="day-card ski">
+        <div class="day-gallery">
+          <div class="day-gallery-track">
+            <img class="day-img" src="https://assets.nisade.com/destination/Rusutsu/_3072x2048_crop_center-center_61_line/Rusutsu_PowderHounds-14-2.jpg.webp" alt="Rusutsu ski resort" onerror="this.src='https://powdersnow-hokkaido.com/wp-content/uploads/2023/01/rusutsu_mountain.jpg'">
+            <img class="day-img" src="https://mynihonblog.com/wp-content/uploads/2023/03/dsc_1946.jpg?w=1544" alt="Lake Toya, winter view" onerror="this.style.visibility='hidden'">
+          </div>
+          <div class="day-gallery-dots"><span class="dot active"></span><span class="dot"></span></div>
+        </div>
+        <div class="day-header">
+          <div class="day-num-block"><div class="day-num">7</div><div class="day-word">วัน</div></div>
+          <div class="day-meta">
+            <div class="day-date">9 มี.ค. · จันทร์</div>
+            <div class="day-title">⛷️ เล่นสกีวันสอง · ดินเนอร์ฉลอง</div>
+          </div>
+        </div>
+        <div class="day-body">
+          <div class="day-stops">
+            <span class="stop-badge highlight">สกีรูซุตสึ</span>
+            <span class="stop-badge">วนทะเลสาบโทยะ</span>
+          </div>
+          <ul class="day-events">
+            <li><span class="event-time">09:00</span><div class="event-dot key"></div>เล่นสกีวันที่สอง · ลานเต็ม</li>
+            <li><span class="event-time">12:00</span><div class="event-dot"></div>ทานข้าวกลางวันบนลานสกี</li>
+            <li><span class="event-time">14:00</span><div class="event-dot"></div>ทางเลือก: ขับวนทะเลสาบโทยะ</li>
+            <li><span class="event-time">19:00</span><div class="event-dot key"></div>🎉 ดินเนอร์ฉลองพิเศษ</li>
+          </ul>
+        </div>
+      </div>
+
+      <!-- DAY 8 -->
+      <div class="day-card">
+        <div class="day-gallery">
+          <div class="day-gallery-track">
+            <img class="day-img" src="https://mitsui-shopping-park.com/lalaport/msp-info/cms/wp-content/uploads/mitsui_kitahirosima-10.jpg" alt="Mitsui Outlet Kitahiroshima" onerror="this.src='https://upload.wikimedia.org/wikipedia/commons/thumb/5/5a/New_Chitose_Airport_Terminal.jpg/1280px-New_Chitose_Airport_Terminal.jpg'">
+            <img class="day-img" src="https://commons.wikimedia.org/wiki/Special:FilePath/New%20CHITOSE%20Airport%20terminal.jpg" alt="New Chitose Airport terminal" onerror="this.style.visibility='hidden'">
+          </div>
+          <div class="day-gallery-dots"><span class="dot active"></span><span class="dot"></span></div>
+        </div>
+        <div class="day-header">
+          <div class="day-num-block"><div class="day-num">8</div><div class="day-word">วัน</div></div>
+          <div class="day-meta">
+            <div class="day-date">10 มี.ค. · อังคาร</div>
+            <div class="day-title">รูซุตสึ → เอาท์เล็ต → สนามบิน</div>
+          </div>
+        </div>
+        <div class="day-body">
+          <div class="day-stops">
+            <span class="stop-badge">มิตซุย เอาท์เล็ต</span>
+            <span class="stop-badge highlight">สนามบินชิโตเสะ</span>
+          </div>
+          <ul class="day-events">
+            <li><span class="event-time">08:00</span><div class="event-dot"></div>อาหารเช้า + เช็คเอาท์</li>
+            <li><span class="event-time">11:30</span><div class="event-dot key"></div>Mitsui Outlet คิตาฮิโรชิมะ · กว่า 160 ร้าน</li>
+            <li><span class="event-time">14:00</span><div class="event-dot"></div>คืนรถเช่า</li>
+            <li><span class="event-time">16:00</span><div class="event-dot key"></div>✈️ บินกลับบ้าน</li>
+          </ul>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- HIGHLIGHTS -->
+  <div class="highlights-section">
+    <div class="section-title">ไฮไลท์ที่ห้ามพลาด</div>
+    <div class="highlights-grid">
+
+      <div class="hl-card">
+        <img class="hl-img" src="https://hoshino-travel.hoshino-resorts.com/en/ryokan/kai-poroto/img/overview/main.jpg" alt="KAI Poroto Onsen" onerror="this.style.display='none'">
+        <div class="hl-body">
+          <div class="hl-icon">♨️</div>
+          <div class="hl-name">ออนเซ็น KAI Poroto</div>
+          <div class="hl-desc">สระอินฟินิตี้พูลมองเห็นทะเลสาบ Hoshino Resorts สไตล์อาอิหนุ — จองอาหารเย็นตอนเช็คอิน</div>
+        </div>
+      </div>
+
+      <div class="hl-card">
+        <img class="hl-img" src="https://media.discoverhokkaidojapan.com/public/uploads/2020/05/Noboribetsu-Hell-Valley.jpg" alt="Hell Valley" onerror="this.style.display='none'">
+        <div class="hl-body">
+          <div class="hl-icon">🌋</div>
+          <div class="hl-name">หุบเขานรก จิโกกุดานิ</div>
+          <div class="hl-desc">เข้าชมฟรี บ่อโคลนเดือดและไอน้ำกำมะถัน ภูมิทัศน์ภูเขาไฟที่ยังมีชีวิตน่าตื่นตา</div>
+        </div>
+      </div>
+
+      <div class="hl-card">
+        <img class="hl-img" src="https://www.nikka.com/distilleries/yoichi/images/facilities/mv_facilities.jpg" alt="Nikka Yoichi" onerror="this.style.display='none'">
+        <div class="hl-body">
+          <div class="hl-icon">🥃</div>
+          <div class="hl-name">โรงกลั่น Nikka โยอิจิ</div>
+          <div class="hl-desc">กำเนิดวิสกี้ญี่ปุ่น ทัวร์ฟรีพร้อมชิม — จองล่วงหน้า มีขวดหายากที่นี่ที่เดียว</div>
+        </div>
+      </div>
+
+      <div class="hl-card">
+        <img class="hl-img" src="https://klpics.klook.com/klook/image/upload/q_85,c_fill,f_auto,w_1200,h_400/activities/photos/aq2aocq3r4sqdimb1ggw.jpg" alt="Lake Toya" onerror="this.style.display='none'">
+        <div class="hl-body">
+          <div class="hl-icon">🏔️</div>
+          <div class="hl-name">วิวทะเลสาบโทยะ</div>
+          <div class="hl-desc">ทะเลสาบปล่องภูเขาไฟล้อมรอบด้วยยอดเขา ขึ้นกระเช้าอุซุซังชมวิว 360 องศา</div>
+        </div>
+      </div>
+
+      <div class="hl-card">
+        <img class="hl-img" src="https://rusutsu.com/wp-content/uploads/2022/12/powder-snow.jpg" alt="Rusutsu powder" onerror="this.style.display='none'">
+        <div class="hl-body">
+          <div class="hl-icon">⛷️</div>
+          <div class="hl-name">ลานสกีรูซุตสึ</div>
+          <div class="hl-desc">สกีอินสกีเอาท์ หิมะผงแห้งระดับตำนานของฮอกไกโด เดือนมีนาคมยังสภาพดีเยี่ยม</div>
+        </div>
+      </div>
+
+      <div class="hl-card">
+        <img class="hl-img" src="https://www.japan.travel/en/spot/images/1023/upopoy_01.jpg" alt="Upopoy Museum" onerror="this.style.display='none'">
+        <div class="hl-body">
+          <div class="hl-icon">🏛️</div>
+          <div class="hl-name">พิพิธภัณฑ์อุโปโปย</div>
+          <div class="hl-desc">ศูนย์วัฒนธรรมอาอิหนุแห่งชาติ ควรใช้เวลา 2–3 ชั่วโมง อย่าลืมลองซุปโอฮาวที่ KAI Poroto</div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- FOOTER -->
+  <div class="footer">
+    <div class="footer-left">北海道 · 2027年3月</div>
+    <div class="footer-snowflakes">❄ ❅ ❆</div>
+    <div class="footer-center">8 วัน · ขับรถเอง · ฮอกไกโด</div>
+  </div>
+
+</div>
+
+<script>
+document.querySelectorAll('.day-gallery').forEach(function (gallery) {
+  var track = gallery.querySelector('.day-gallery-track');
+  var imgs = track.querySelectorAll('img');
+  var dots = gallery.querySelectorAll('.dot');
+  var observer = new IntersectionObserver(function (entries) {
+    entries.forEach(function (entry) {
+      if (entry.isIntersecting) {
+        var idx = Array.prototype.indexOf.call(imgs, entry.target);
+        dots.forEach(function (d, i) { d.classList.toggle('active', i === idx); });
+      }
+    });
+  }, { root: track, threshold: 0.6 });
+  imgs.forEach(function (img) { observer.observe(img); });
+});
+</script>
+</body>
+</html>
